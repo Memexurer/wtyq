@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wtyq"
+version = "0.1.0"
+description = "Async remote hosts, nested execution contexts, and file transfer"
+requires-python = ">=3.11"
+dependencies = ["paramiko>=3.5,<5"]
+[project.optional-dependencies]
+mysql = ["wtyq-mysql==0.1.0"]
+mail = ["wtyq-mail==0.1.0"]
+cms = ["wtyq-cms==0.1.0"]
+all = ["wtyq-mail==0.1.0", "wtyq-cms==0.1.0"]
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["wtyq*"]
+
+[tool.setuptools.package-data]
+"wtyq" = ["py.typed", "_agent/_bin/wtyq-agent-linux-*"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+extraPaths = ["src", "packages/mysql/src", "packages/mail/src", "packages/cms/src"]
+exclude = ["**/build"]

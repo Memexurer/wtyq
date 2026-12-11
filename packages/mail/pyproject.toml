@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wtyq-mail"
+version = "0.1.0"
+description = "Mail server adapters for wtyq"
+requires-python = ">=3.11"
+dependencies = ["wtyq==0.1.0", "wtyq-mysql==0.1.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["wtyq*"]
+namespaces = true
